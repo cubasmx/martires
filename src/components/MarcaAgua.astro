@@ -1,0 +1,69 @@
+---
+/**
+ * Marca de agua de la red: versión de línea fina del emblema, pensada para
+ * fondos (hero, cabeceras de sección). No es una imagen: hereda currentColor
+ * y la opacidad se controla desde el contenedor.
+ */
+interface Props {
+  class?: string;
+  /** Lado del cuadrado en px; el SVG escala con el contenedor. */
+  size?: number;
+}
+
+const { class: className = '', size = 420 } = Astro.props;
+---
+
+<svg
+  class:list={['marca-agua', className]}
+  viewBox="0 0 400 400"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+>
+  <!-- Aros concéntricos -->
+  <circle cx="200" cy="200" r="186" stroke-width="1" stroke-opacity="0.55" />
+  <circle cx="200" cy="200" r="178" stroke-width="0.6" stroke-opacity="0.35" />
+  <circle cx="200" cy="200" r="150" stroke-width="0.8" stroke-opacity="0.45" />
+
+  <!-- Cruz de línea -->
+  <g stroke-width="1.4" stroke-linecap="round">
+    <path d="M200 78v244" />
+    <path d="M118 158h164" />
+  </g>
+
+  <!-- Remates: pequeños trazos que evocan una cruz procesional -->
+  <g stroke-width="0.9" stroke-opacity="0.7" stroke-linecap="round">
+    <path d="M192 84h16" />
+    <path d="M192 316h16" />
+    <path d="M124 151v14" />
+    <path d="M276 151v14" />
+  </g>
+
+  <!-- Tres puntos: los tres museos -->
+  <g fill="currentColor" stroke="none" fill-opacity="0.75">
+    <circle cx="200" cy="332" r="4.2" />
+    <circle cx="186" cy="332" r="2.6" />
+    <circle cx="214" cy="332" r="2.6" />
+  </g>
+
+  <!-- Ticks cardinales, muy tenues -->
+  <g stroke-width="0.7" stroke-opacity="0.35">
+    <path d="M200 6v12" />
+    <path d="M200 382v12" />
+    <path d="M6 200h12" />
+    <path d="M382 200h12" />
+  </g>
+</svg>
+
+<style>
+  .marca-agua {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+</style>

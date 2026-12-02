@@ -1,0 +1,378 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MarcaAgua from '../components/MarcaAgua.astro';
+import { museos, sitio } from '../data/museos';
+---
+
+<Layout
+  title={`${sitio.nombre} | Totatiche, Sahuayo y Guadalajara`}
+  description={sitio.descripcion}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texture" aria-hidden="true"></div>
+    <MarcaAgua class="hero-watermark" size={620} />
+
+    <div class="wrap hero-inner">
+      <p class="hero-kicker">
+        <span class="eyebrow">Totatiche · Sahuayo · Guadalajara</span>
+      </p>
+      <h1>Los que dieron<br />la vida por la fe.</h1>
+      <div class="hero-ornament" aria-hidden="true">
+        <span class="hero-diamond"></span>
+      </div>
+      <p class="lead">
+        Tres museos conservan la memoria de los mártires mexicanos: sus cartas,
+        sus objetos, sus fotografías y los lugares donde vivieron.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#museos">Conoce los museos</a>
+        <a class="btn btn-ghost" href="#visita">Planea tu visita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" id="historia">
+    <div class="wrap intro">
+      <div>
+        <p class="eyebrow">La red</p>
+        <h2>Una memoria repartida en tres lugares</h2>
+      </div>
+      <div class="intro-text">
+        <p>
+          Entre 1926 y 1929, México vivió una persecución religiosa que dejó
+          decenas de mártires. La red de museos de los Mártires Mexicanos reúne
+          sus historias en los mismos pueblos y ciudades donde ocurrieron.
+        </p>
+        <p>
+          En <strong>Totatiche</strong> está la vida del párroco que murió
+          perdonando. En <strong>Sahuayo</strong>, la de un niño de catorce años.
+          En <strong>Guadalajara</strong>, el testimonio completo de todos ellos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSEOS -->
+  <section class="section section-tint" id="museos">
+    <div class="wrap">
+      <p class="eyebrow">Los museos</p>
+      <h2>Tres puertas a la misma historia</h2>
+
+      <div class="cards">
+        {museos.map((m, i) => (
+          <article class="card" style={`--accent: ${m.color}`}>
+            <span class="card-num">0{i + 1}</span>
+            <p class="card-region">{m.region}</p>
+            <h3>{m.nombre}</h3>
+            <p class="card-santo">{m.santo}</p>
+            <p class="card-resumen">{m.resumen}</p>
+            <ul class="card-meta">
+              <li><span aria-hidden="true">📍</span> {m.ciudad}, {m.estado}</li>
+              <li><span aria-hidden="true">🕘</span> {m.horario}</li>
+              <li><span aria-hidden="true">🎟️</span> {m.entrada}</li>
+            </ul>
+            <a class="card-link" href={`/museos/${m.slug}`}>
+              Ver museo <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="section" id="visita">
+    <div class="wrap">
+      <p class="eyebrow">Planea tu visita</p>
+      <h2>Un recorrido de fe por el occidente de México</h2>
+      <p class="lead-narrow">
+        Los tres museos se pueden visitar en un fin de semana largo: Totatiche y
+        Sahuayo están en el norte de Jalisco y Michoacán, a dos horas de
+        Guadalajara.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Guadalajara</h3>
+          <p>El museo diocesano, junto al Santuario de los Mártires Mexicanos, en el cerro del Tesoro. Empieza aquí para entender el conjunto.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Sahuayo</h3>
+          <p>La casa del niño mártir, en el Centro de Sahuayo. A dos horas en coche desde Guadalajara.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Totatiche</h3>
+          <p>El pueblo de San Cristóbal Magallanes, en la sierra del norte de Jalisco. La visita más apartada y la más silenciosa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 11vw, 9rem) clamp(4rem, 9vw, 7.5rem);
+    background:
+      radial-gradient(120% 90% at 50% -10%, #fbf8f1 0%, transparent 55%),
+      radial-gradient(90% 60% at 50% 125%, var(--paper-2) 0%, transparent 70%),
+      var(--paper);
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  /* Pauta de archivo: líneas horizontales cada 34px, apenas visibles */
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 33px,
+      color-mix(in srgb, var(--rule) 60%, transparent) 33px 34px
+    );
+    -webkit-mask-image: radial-gradient(130% 105% at 50% 42%, #000 18%, transparent 80%);
+    mask-image: radial-gradient(130% 105% at 50% 42%, #000 18%, transparent 80%);
+    opacity: 0.5;
+  }
+
+  /* Emblema en línea, gran formato, desplazado a la derecha */
+  .hero-watermark {
+    position: absolute;
+    top: 50%;
+    right: clamp(-180px, -8vw, -60px);
+    z-index: -1;
+    width: clamp(340px, 48vw, 640px);
+    height: auto;
+    translate: 0 -50%;
+    color: var(--gold-deep);
+    opacity: 0.09;
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 40%, transparent 74%);
+    mask-image: radial-gradient(circle at 50% 45%, #000 40%, transparent 74%);
+  }
+
+  .hero-inner { max-width: var(--max-narrow); position: relative; }
+
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin: 0 0 clamp(1.5rem, 3vw, 2.4rem);
+  }
+  .hero-kicker::before,
+  .hero-kicker::after {
+    content: '';
+    width: clamp(22px, 8vw, 90px);
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rule-strong));
+  }
+  .hero-kicker::after { transform: scaleX(-1); }
+  .hero-kicker .eyebrow { margin: 0; }
+
+  .hero h1 {
+    font-size: var(--text-5xl);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+  }
+
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    margin-block: clamp(1.5rem, 3.2vw, 2.2rem);
+  }
+  .hero-ornament::before,
+  .hero-ornament::after {
+    content: '';
+    width: clamp(28px, 6vw, 56px);
+    height: 1px;
+    background: var(--rule-strong);
+  }
+  .hero-diamond {
+    width: 8px;
+    height: 8px;
+    rotate: 45deg;
+    border: 1px solid var(--gold);
+    background: color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+
+  .hero .lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 30em;
+    margin: 0 auto var(--space-lg);
+  }
+  .hero-actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--radius-xs);
+    text-decoration: none;
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    border: 1px solid var(--ink);
+    transition: transform var(--dur-fast) var(--ease-out),
+      background var(--dur-base), color var(--dur-base),
+      border-color var(--dur-base), box-shadow var(--dur-base);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .btn-primary:hover {
+    background: #12100e;
+    box-shadow: inset 0 0 0 1px var(--gold), var(--shadow-card);
+  }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+  .btn-ghost:hover { border-color: var(--ink); background: color-mix(in srgb, var(--paper-2) 60%, transparent); }
+
+  @media (max-width: 720px) {
+    .hero-watermark {
+      top: auto;
+      bottom: -18%;
+      right: 50%;
+      translate: 50% 0;
+      width: 80vw;
+      opacity: 0.07;
+    }
+  }
+
+  .section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .section-tint {
+    background: var(--paper-2);
+    border-block: 1px solid var(--rule);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .intro-text p:first-child { font-size: 1.1rem; }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; gap: 1rem; } }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--accent);
+    border-radius: 4px;
+    padding: 1.8rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
+  }
+  .card-num {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .card-region {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0.4rem 0 1rem;
+  }
+  .card h3 { margin-bottom: 0.2rem; }
+  .card-santo {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .card-resumen { color: var(--ink-soft); font-size: 0.96rem; }
+  .card-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    display: grid;
+    gap: 0.35rem;
+  }
+  .card-meta span { margin-right: 0.4rem; }
+  .card-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--accent);
+  }
+  .card-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .card-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* La tarjeta se mueve al hover: respeta a quien pide menos movimiento. */
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover { transform: none; }
+    .btn:hover { transform: none; }
+  }
+
+  .lead-narrow { max-width: 44em; color: var(--ink-soft); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .step {
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    color: var(--gold-deep);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+  .step p { color: var(--ink-soft); font-size: 0.95rem; }
+</style>

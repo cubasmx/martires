@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Red de Museos de los Mártires Mexicanos — sistema de marca
+   --------------------------------------------------------------------------
+   Fuente única de tokens: color, tipografía, espaciado, radios, sombras.
+   Estética editorial sobria: papel cálido, tinta, oro. Nada folclórico.
+
+   FUENTES (decisión): Google Fonts vía <link> con preconnect en Layout.astro,
+   no @fontsource. Motivo: no añade dependencias ni binarios al repo y no
+   ejecuta ninguna descarga durante `astro build` (el build funciona offline).
+   En runtime, si no hay red, cae a Georgia / system-ui sin romper el layout.
+
+   Compatibilidad: los tokens antiguos (--ink, --paper, --gold, --rule, --max,
+   --font-display, --font-body) se conservan como alias semánticos para no
+   tocar las páginas existentes.
+   ========================================================================== */
+
+:root {
+  /* ---- Color · papel y tinta ------------------------------------------- */
+  --color-paper: #f7f2ea;      /* fondo base, papel cálido */
+  --color-paper-2: #efe6d8;    /* secciones alternas */
+  --color-paper-3: #e7dbc6;    /* tarjetas sobre papel-2, relleno de filetes */
+  --color-ink: #1d1a17;        /* tinta principal, casi negro cálido */
+  --color-ink-soft: #4a443e;   /* texto secundario */
+  --color-ink-faint: #756a5d;  /* metadatos, notas */
+  --color-gold: #b08d57;       /* oro litúrgico, acentos */
+  --color-gold-deep: #7e5c33;  /* oro para texto sobre papel (contraste AA) */
+  --color-gold-soft: #d9c19b;  /* oro lavado, filetes y marcas de agua */
+  --color-rule: #d8ccb8;       /* líneas de 1px */
+  --color-rule-strong: #c3b299;
+  --color-white: #fffdf8;
+
+  /* Tintes funcionales (derivados, no nuevos colores de marca) */
+  --color-on-ink: var(--color-paper);
+  --color-focus: color-mix(in srgb, var(--color-gold) 70%, var(--color-ink));
+
+  /* ---- Tipografía ------------------------------------------------------ */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype',
+    Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Escala fluida ~1.25, base 17px */
+  --text-2xs: 0.68rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-md: clamp(1.08rem, 1.02rem + 0.25vw, 1.18rem);
+  --text-lg: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
+  --text-xl: clamp(1.4rem, 1.25rem + 0.8vw, 1.8rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.4rem);
+  --text-3xl: clamp(2.1rem, 1.7rem + 2vw, 3.1rem);
+  --text-4xl: clamp(2.5rem, 1.85rem + 3.4vw, 4.2rem);
+  --text-5xl: clamp(2.9rem, 1.7rem + 5.4vw, 5.6rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+  --leading-loose: 1.8;
+
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-caps: 0.18em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --measure: 34em;          /* ancho cómodo de lectura */
+  --measure-wide: 44em;
+  --max: 1120px;            /* ancho de la retícula */
+  --max-narrow: 780px;
+
+  /* ---- Espaciado (base 4px) ------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: clamp(3.5rem, 7vw, 5rem);
+  --space-3xl: clamp(5rem, 10vw, 8rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* ---- Radios ---------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---- Líneas, sombras, movimiento ------------------------------------ */
+  --hairline: 1px solid var(--color-rule);
+  --hairline-strong: 1px solid var(--color-rule-strong);
+  --shadow-card: 0 18px 40px -26px rgba(29, 26, 23, 0.38);
+  --shadow-lift: 0 26px 60px -32px rgba(29, 26, 23, 0.45);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+
+  /* ---- Alias heredados (no romper páginas existentes) ------------------ */
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --paper: var(--color-paper);
+  --paper-2: var(--color-paper-2);
+  --gold: var(--color-gold);
+  --rule: var(--color-rule);
+}
+
+/* Primitivas de marca compartidas */
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

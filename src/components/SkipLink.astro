@@ -1,0 +1,41 @@
+---
+// Enlace de salto: primer elemento enfocable del documento.
+// Visible solo al recibir foco por teclado.
+interface Props {
+  target?: string;
+  label?: string;
+}
+const { target = '#contenido', label = 'Saltar al contenido' } = Astro.props;
+---
+
+<a class="skip-link" href={target}>{label}</a>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    padding: 0.75rem 1.1rem;
+    background: var(--ink, #1d1a17);
+    color: var(--paper, #f7f2ea);
+    font-family: var(--font-body, system-ui, sans-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 3px;
+    box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.6);
+    transition: transform 0.15s ease-out;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid var(--gold, #b08d57);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skip-link { transition: none; }
+  }
+</style>

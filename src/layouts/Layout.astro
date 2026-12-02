@@ -1,0 +1,267 @@
+---
+import '../styles/brand.css';
+import Emblema from '../components/Emblema.astro';
+import SkipLink from '../components/SkipLink.astro';
+import { sitio as SITE } from '../data/museos';
+
+const props = Astro.props;
+const ORIGIN = Astro.site ?? `https://${SITE.dominio}`;
+const title = props.title ?? SITE.nombre;
+const description = props.description ?? SITE.descripcion;
+const canonical = new URL(Astro.url.pathname, ORIGIN);
+const ogImage = new URL(props.image ?? '/og-image.png', ORIGIN).href;
+const noindex = props.noindex === true;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f7f2ea" />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <!-- Fuentes: CDN con preconnect. No se descargan en build (offline-safe);
+         si el visitante no tiene red, el fallback es Georgia / system-ui. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=optional"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={SITE.nombre} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.nombre}: tres museos, una memoria`} />
+  </head>
+  <body>
+    <SkipLink />
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <Emblema class="brand-emblem" size={38} />
+          <span class="brand-text">
+            <strong>Mártires Mexicanos</strong>
+            <small>Red de museos</small>
+          </span>
+        </a>
+        <nav aria-label="Navegación principal">
+          <a href="/#museos">Los museos</a>
+          <a href="/#historia">La historia</a>
+          <a href="/#visita">Visita</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>{SITE.nombre}</strong>
+          <p>Tres museos, una memoria. Totatiche · Sahuayo · Guadalajara</p>
+        </div>
+        <p class="foot-note">
+          Sitio en construcción. Datos de contacto y horarios en verificación.<br />
+          &copy; {new Date().getFullYear()} {SITE.dominio}
+        </p>
+      </div>
+    </footer>
+
+    <slot name="scripts" />
+  </body>
+</html>
+
+<style is:global>
+  /* Los tokens viven en src/styles/brand.css (importado arriba). */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    margin: 0 0 0.5em;
+    text-wrap: balance;
+  }
+
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); }
+  h3 { font-size: var(--text-xl); }
+
+  p { margin: 0 0 1em; text-wrap: pretty; }
+
+  a { color: inherit; }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  .wrap {
+    width: min(var(--max), 100% - (var(--gutter) * 2));
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-sm);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.65rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+
+  .brand-emblem {
+    filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.5));
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .brand:hover .brand-emblem { transform: rotate(-4deg) scale(1.03); }
+
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-text strong { font-family: var(--font-display); font-size: 1.18rem; letter-spacing: 0.01em; font-weight: 600; }
+  .brand-text small { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .site-header nav { display: flex; gap: 1.6rem; }
+  .site-header nav a {
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-soft);
+    padding-block: 0.25rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .site-header nav a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+
+  /* Header sticky: los anclas no deben quedar bajo la barra. */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* El contenedor recibe foco por el skip-link: sin anillo, ya hay contexto. */
+  main:focus,
+  main:focus-visible {
+    outline: none;
+  }
+
+  /* Objetivos táctiles: enlaces de navegación por debajo de 44px no. */
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* En móvil la navegación no desaparece: pasa a una fila propia desplazable. */
+  @media (max-width: 640px) {
+    html {
+      scroll-padding-top: 7.5rem;
+    }
+    .header-inner {
+      flex-wrap: wrap;
+      gap: 0;
+      padding-block: 0.55rem 0;
+    }
+    .site-header nav {
+      order: 2;
+      width: 100%;
+      gap: 0;
+      justify-content: space-between;
+      margin-top: 0.35rem;
+      border-top: 1px solid var(--rule);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .site-header nav::-webkit-scrollbar {
+      display: none;
+    }
+    .site-header nav a {
+      font-size: 0.86rem;
+      padding-inline: 0.35rem;
+      white-space: nowrap;
+    }
+  }
+
+  .site-footer {
+    margin-top: 5rem;
+    border-top: 1px solid var(--rule);
+    background: var(--paper-2);
+    padding-block: 2.5rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+  }
+  .foot-note { color: var(--ink-soft); text-align: right; }
+  @media (max-width: 640px) { .foot-note { text-align: left; } }
+</style>

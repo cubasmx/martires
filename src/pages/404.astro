@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { museos, sitio } from '../data/museos';
+
+const title = `Página no encontrada (404) | ${sitio.nombre}`;
+---
+
+<Layout
+  title={title}
+  description="La página que buscas no existe. Vuelve al inicio o entra a uno de los tres museos de la red."
+  noindex
+>
+  <section class="notfound wrap">
+    <p class="eyebrow">Error 404</p>
+    <h1>Esta página no está en el museo.</h1>
+    <p class="lead">
+      Puede que el enlace esté roto o que la página haya cambiado de lugar.
+      Todo lo que conservamos está a un clic:
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Volver al inicio</a>
+      <a class="btn btn-ghost" href="/#museos">Ver los museos</a>
+    </div>
+
+    <nav class="links" aria-label="Museos de la red">
+      <ul>
+        {museos.map((m) => (
+          <li>
+            <a href={`/museos/${m.slug}`}>
+              {m.nombre}
+              <span>{m.ciudad}, {m.estado}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  .notfound {
+    padding-block: clamp(4rem, 12vw, 8rem);
+    max-width: 46rem;
+  }
+  .lead { color: var(--ink-soft); font-size: var(--text-md, 1.1rem); max-width: 36em; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm, 1rem); margin-block: var(--space-lg, 2rem); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: #000; }
+  .btn-ghost { color: var(--ink); border-color: var(--rule-strong, var(--rule)); }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  .links { margin-top: var(--space-xl, 3rem); border-top: 1px solid var(--rule); padding-top: var(--space-md, 1.5rem); }
+  .links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+  .links a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-size: var(--text-lg, 1.2rem);
+    text-decoration: none;
+  }
+  .links a:hover { color: var(--color-gold-deep, var(--gold)); }
+  .links a:focus-visible { outline: 2px solid var(--color-focus, var(--ink)); outline-offset: 3px; }
+  .links a span {
+    font-family: var(--font-body);
+    font-size: var(--text-2xs, 0.7rem);
+    letter-spacing: var(--tracking-caps, 0.18em);
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>

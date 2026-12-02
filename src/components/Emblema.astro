@@ -1,0 +1,66 @@
+---
+/**
+ * Emblema de la Red de Museos de los Mártires Mexicanos.
+ * Parte del favicon (cruz dorada sobre círculo de tinta) y lo refina:
+ * doble filete, cruz con remates redondeados y tres puntos en la base
+ * que aluden a los tres museos (Totatiche · Sahuayo · Guadalajara).
+ * Decorativo: siempre aria-hidden; el nombre va en texto junto a él.
+ */
+interface Props {
+  class?: string;
+  /** Tamaño en px (por defecto 38, el del header). */
+  size?: number;
+}
+
+const { class: className = '', size = 38 } = Astro.props;
+---
+
+<svg
+  class:list={['emblema', className]}
+  viewBox="0 0 64 64"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient id="emblema-ink" cx="38%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#2a251f" />
+      <stop offset="100%" stop-color="#1d1a17" />
+    </radialGradient>
+  </defs>
+
+  <!-- Disco de tinta -->
+  <circle cx="32" cy="32" r="31" fill="url(#emblema-ink)" />
+
+  <!-- Filete interior, oro lavado -->
+  <circle
+    cx="32"
+    cy="32"
+    r="26.5"
+    fill="none"
+    stroke="#d9c19b"
+    stroke-opacity="0.55"
+    stroke-width="0.9"
+  />
+
+  <!-- Cruz -->
+  <g stroke="#b08d57" stroke-width="4.2" stroke-linecap="round" fill="none">
+    <path d="M32 11v40" />
+    <path d="M16.5 26h31" />
+  </g>
+
+  <!-- Tres puntos: los tres museos -->
+  <g fill="#d9c19b">
+    <circle cx="24.5" cy="52.2" r="1.15" />
+    <circle cx="32" cy="52.2" r="1.15" />
+    <circle cx="39.5" cy="52.2" r="1.15" />
+  </g>
+</svg>
+
+<style>
+  .emblema {
+    display: block;
+    flex: none;
+  }
+</style>
