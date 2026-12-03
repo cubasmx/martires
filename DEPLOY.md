@@ -3,7 +3,50 @@
 Estado: **no publicado**. Dominio comprado en Namecheap; el sitio es estático
 (Astro → `dist/`), así que no necesita Node en producción.
 
-## Opción A — VPS propio con Caddy (recomendada si ya tienes el VPS)
+## Opción D — GitHub Pages + DNS en Namecheap (sin Cloudflare)
+
+Publica con GitHub Actions y el DNS se queda en Namecheap. Sin terceros.
+Workflow ya incluido: `.github/workflows/deploy.yml`.
+
+> ⚠️ **El orden importa.** Según la doc oficial: primero se añade el dominio en
+> GitHub y **después** se configura el DNS. Al revés, el dominio queda expuesto a
+> *domain takeover*.
+
+1. **Settings → Pages → Source: `GitHub Actions`** (no "Deploy from a branch").
+2. **Settings → Pages → Custom domain:** escribe `martiresmexicanos.com` → *Save*.
+   Con Actions **no** se crea archivo `CNAME`: no hace falta, y si existe se ignora.
+3. **DNS en Namecheap** (*Advanced DNS*). Borra antes cualquier `URL Redirect Record`
+   que Namecheap pone por defecto en `@`.
+
+   | Type | Host | Value |
+   |---|---|---|
+   | A Record | `@` | `185.199.108.153` |
+   | A Record | `@` | `185.199.109.153` |
+   | A Record | `@` | `185.199.110.153` |
+   | A Record | `@` | `185.199.111.153` |
+   | CNAME Record | `www` | `cubasmx.github.io.` |
+
+   Opcional IPv6 (`AAAA` en `@`): `2606:50c0:8000::153`, `2606:50c0:8001::153`,
+   `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+4. **Verificar DNS:**
+   ```bash
+   dig martiresmexicanos.com +noall +answer -t A
+   dig www.martiresmexicanos.com +nostats +nocomments +nocmd
+   ```
+5. **Enforce HTTPS** en Settings → Pages (puede tardar hasta 24 h en habilitarse).
+
+Con apex + `www` configurados, GitHub redirige solo entre ambos (`www` → apex en
+nuestro caso, porque el dominio personalizado es el apex).
+
+### Límites de GitHub Pages a tener en cuenta
+
+- 100 GB/mes de tráfico (soft) y 10 builds/hora (soft). Suficiente de sobra aquí.
+- Repo público (el nuestro ya lo es).
+- Sin `_headers` ni `_redirects`: no hay control de cabeceras de caché ni redirects
+  del servidor. Si algún día hacen falta, toca migrar.
+- Si GitHub cae, el sitio cae. No hay CDN propia.
+
+## Opción A — VPS propio con Caddy (control total, sin terceros)
 
 Ventaja: control total, cero costo extra, mismo patrón que `veia-landing`.
 
